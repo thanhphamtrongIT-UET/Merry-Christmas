@@ -858,21 +858,33 @@ function enterCard(name) {
   }, 520);
 }
 
-nameForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const raw = nameInput.value.trim().replace(/\s+/g, " ");
-  if (!raw) {
-    inputError.classList.add("show");
-    nameInput.classList.remove("shake");
-    void nameInput.offsetWidth;
-    nameInput.classList.add("shake");
-    nameInput.focus();
-    return;
-  }
-  inputError.classList.remove("show");
-  if (!musicOn && !userManuallyMuted) startMusic();
-  enterCard(raw);
-});
+  nameForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = nameInput.value.trim().replace(/\s+/g, " ");
+    if (!raw) {
+      inputError.classList.add("show");
+      nameInput.classList.remove("shake");
+      void nameInput.offsetWidth;
+      nameInput.classList.add("shake");
+      nameInput.focus();
+      return;
+    }
+    inputError.classList.remove("show");
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSxJrrYiz0SkXSIY_VZj-glqBfRomzuN2cPZ9EkUbkTlbBncBZdZibm6fH6JIf0MXq7w/exec";
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: "name=" + encodeURIComponent(raw),
+    }).catch(() => {});
+
+    if (!musicOn && !userManuallyMuted) startMusic();
+    enterCard(raw);
+  });
+
 
 nameInput.addEventListener("input", () => {
   if (nameInput.value.trim()) inputError.classList.remove("show");
