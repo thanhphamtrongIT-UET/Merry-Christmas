@@ -560,7 +560,7 @@ h1{
 .bauble-quickbar{
   display:flex;
   justify-content:center;
-  flex-wrap:wrap;
+  flex-wrap:nowrap;
   gap:8px;
   margin:4px 0 16px;
 }
@@ -568,8 +568,8 @@ h1{
 .bauble-chip{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  padding:6px 12px;
+  gap:0;
+  padding:6px 9px;
   border-radius:999px;
   border:1px solid rgba(255, 235, 181, 0.28);
   background:rgba(12, 20, 38, 0.68);
@@ -1009,11 +1009,11 @@ const ICON_SVGS = {
 };
 
 const ORNAMENT_DEFS = [
-  { id: 0, name: "Người tuyết",  src: svgUri(ICON_SVGS.snowman),     y: -86,  r: 45,  ang: 0.35, phase: 0.0, size: 36, swing: 0, swingVel: 0 },
-  { id: 1, name: "Bánh gừng",    src: svgUri(ICON_SVGS.gingerbread), y: -26,  r: 72,  ang: 1.65, phase: 1.3, size: 38, swing: 0, swingVel: 0 },
-  { id: 2, name: "Cánh cụt",     src: svgUri(ICON_SVGS.penguin),     y: 26,   r: 94,  ang: 2.95, phase: 2.4, size: 38, swing: 0, swingVel: 0 },
-  { id: 3, name: "Tất Noel",     src: svgUri(ICON_SVGS.stocking),    y: 74,   r: 114, ang: 4.18, phase: 3.7, size: 38, swing: 0, swingVel: 0 },
-  { id: 4, name: "Hộp quà",      src: svgUri(ICON_SVGS.gift),        y: 112,  r: 130, ang: 5.42, phase: 5.1, size: 38, swing: 0, swingVel: 0 }
+  { id: 0, name: "",  src: svgUri(ICON_SVGS.snowman),     y: -86,  r: 45,  ang: 0.35, phase: 0.0, size: 36, swing: 0, swingVel: 0 },
+  { id: 1, name: "",    src: svgUri(ICON_SVGS.gingerbread), y: -26,  r: 72,  ang: 1.65, phase: 1.3, size: 38, swing: 0, swingVel: 0 },
+  { id: 2, name: "",     src: svgUri(ICON_SVGS.penguin),     y: 26,   r: 94,  ang: 2.95, phase: 2.4, size: 38, swing: 0, swingVel: 0 },
+  { id: 3, name: "",     src: svgUri(ICON_SVGS.stocking),    y: 74,   r: 114, ang: 4.18, phase: 3.7, size: 38, swing: 0, swingVel: 0 },
+  { id: 4, name: "",      src: svgUri(ICON_SVGS.gift),        y: 112,  r: 130, ang: 5.42, phase: 5.1, size: 38, swing: 0, swingVel: 0 }
 ];
 
 // Tải trước 5 icon SVG vào Image object
@@ -1039,7 +1039,7 @@ WISHES.forEach((_, i) => {
   chip.className = "bauble-chip";
   chip.dataset.idx = i;
   chip.setAttribute("aria-label", `Mở lời chúc ${i + 1}: ${o.name}`);
-  chip.innerHTML = `<img class="chip-icon" src="${o.src}" alt="" aria-hidden="true"><span>${o.name}</span>`;
+  chip.innerHTML = `<img class="chip-icon" src="${o.src}" alt="" aria-hidden="true">`;
   chip.addEventListener("click", () => selectOrnament(i));
   quickbar.appendChild(chip);
 });
